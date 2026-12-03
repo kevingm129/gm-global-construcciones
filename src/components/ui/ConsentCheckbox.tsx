@@ -22,7 +22,9 @@ export function ConsentCheckbox({ error }: { error?: string }) {
           Autorizo a {company.legalName} (NIT {company.nit}) para el tratamiento de mis datos
           personales conforme a la Ley 1581 de 2012 y sus decretos reglamentarios, con la
           finalidad de gestionar esta solicitud y contactarme. Puedo conocer, actualizar,
-          rectificar o suprimir mis datos escribiendo a {company.emails[0]}.
+          rectificar o suprimir mis datos escribiendo a {company.emails[0]}. Autorizo también la
+          transmisión o transferencia internacional de mis datos a los proveedores tecnológicos que guardan o
+          procesan información fuera de Colombia, para estas mismas finalidades.
           <span aria-hidden className="text-status-critico-fg"> *</span>
         </span>
       </label>
