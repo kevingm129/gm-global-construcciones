@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { company } from "@/lib/data";
 
 /**
@@ -25,6 +26,11 @@ export function ConsentCheckbox({ error }: { error?: string }) {
           <span aria-hidden className="text-status-critico-fg"> *</span>
         </span>
       </label>
+      <p className="mt-1 pl-7 text-xs text-text-muted">
+        <Link href="/politica-de-datos" target="_blank" className="underline hover:text-brand-primary">
+          Leer la política de tratamiento de datos personales
+        </Link>
+      </p>
       {error && (
         <p className="mt-1 text-xs text-status-critico-fg" role="alert">
           {error}

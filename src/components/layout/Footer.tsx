@@ -64,7 +64,10 @@ export function Footer() {
       </div>
       <p className="mx-auto mt-6 max-w-6xl text-center text-[11.5px] leading-relaxed text-white/60 md:text-left">
         © {new Date().getFullYear()} {company.legalName} · NIT: {company.nit} · {company.address.city},{" "}
-        {company.address.country} · Todos los derechos reservados.
+        {company.address.country} · Todos los derechos reservados. ·{" "}
+        <Link href="/politica-de-datos" className="underline hover:text-brand-primary">
+          Política de datos personales
+        </Link>
       </p>
     </footer>
   );
