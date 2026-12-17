@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { TagBadge } from "@/components/ui/Badge";
 import { ViewTracker } from "@/components/ViewTracker";
 import { projects } from "@/lib/data";
+import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,11 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
-  return {
+  return pageMetadata({
     title: project.name,
     description: project.summary,
-    alternates: { canonical: `/proyectos/${project.slug}` },
-  };
+    path: `/proyectos/${project.slug}`,
+  });
 }
 
 export default async function ProjectDetailPage({ params }: Props) {

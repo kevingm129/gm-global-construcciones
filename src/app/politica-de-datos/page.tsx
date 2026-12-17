@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { PageHero } from "@/components/ui/Hero";
 import { company } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Política de tratamiento de datos personales",
   description: `Cómo ${company.legalName} recoge, usa, protege y conserva los datos personales, y cómo ejercer sus derechos.`,
-  alternates: { canonical: "/politica-de-datos" },
-};
+  path: "/politica-de-datos",
+});
 
 const PUBLICATION_DATE = "2 de diciembre de 2026";
 const PRIVACY_EMAIL = company.emails[0];
@@ -93,7 +94,7 @@ export default function PoliticaDeDatosPage() {
               ["Formulario inicial del chat: persona natural", "Nombre completo, tipo y número de documento, ciudad o zona, correo, servicio de interés y necesidad"],
               ["Formulario inicial del chat: empresa o constructora", "Razón social, NIT, nombre y cargo del contacto, ciudad o zona, correo, servicio de interés y necesidad"],
               ["Formularios del sitio web", "Datos de identificación y contacto y detalles de la solicitud de cotización, inspección o alianza"],
-              ["Navegación en el sitio web", "Datos de uso y cookies de herramientas de medición y publicidad, cuando estén activas"],
+              ["Navegación en el sitio web", "Datos de uso y cookies de herramientas de medición y publicidad, solo si usted las acepta en el aviso de cookies y cuando estén activas"],
               ["Relación comercial o postulación", "Información necesaria para cotizar, contratar, facturar o evaluar una hoja de vida"],
             ]}
           />

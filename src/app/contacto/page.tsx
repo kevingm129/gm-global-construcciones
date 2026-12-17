@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { PageHero } from "@/components/ui/Hero";
 import { Button } from "@/components/ui/Button";
 import { TrackedLink } from "@/components/ui/TrackedLink";
 import { company } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contacto",
   description: "Datos de contacto de GM Global Construcciones S.A.S. en Cartagena de Indias, Colombia.",
-  alternates: { canonical: "/contacto" },
-};
+  path: "/contacto",
+});
 
 export default function ContactoPage() {
   return (
@@ -31,7 +32,7 @@ export default function ContactoPage() {
             <h3 className="text-sm font-medium text-text-heading">Teléfono</h3>
             {company.phones.map((phone) => (
               <p key={phone} className="mt-2 text-sm text-text-muted">
-                <TrackedLink href={`tel:${phone.replace(/\s+/g, "")}`} trackAs="click_phone" className="hover:text-brand-primary">
+                <TrackedLink href={`tel:${phone.replace(/\s+/g, "")}`} trackAs="click_phone" className="hover:text-teal-700">
                   {phone}
                 </TrackedLink>
               </p>

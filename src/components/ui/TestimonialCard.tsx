@@ -10,7 +10,7 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
       <div className="mt-6 flex items-center gap-3">
         <div
           aria-hidden
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-white"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-[var(--dark)]"
           style={{ backgroundImage: "var(--gradient-brand)" }}
         >
           {testimonial.initials}

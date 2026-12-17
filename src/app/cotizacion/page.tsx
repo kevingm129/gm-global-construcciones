@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { PageHero } from "@/components/ui/Hero";
 import { CotizacionTabs } from "./CotizacionTabs";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Solicitar cotización",
   description: "Solicite una cotización de construcción, remodelación o inspección de inmuebles con GM Global Construcciones S.A.S.",
-  alternates: { canonical: "/cotizacion" },
-};
+  path: "/cotizacion",
+});
 
 export default function CotizacionPage() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { PageHero } from "@/components/ui/Hero";
 import { Button } from "@/components/ui/Button";
@@ -8,12 +9,11 @@ import { FindingClassification } from "@/components/FindingClassification";
 import { ExampleFindingsPreview } from "@/components/ExampleFindingsPreview";
 import { inspectionSteps } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Inspección de inmuebles",
-  description:
-    "Inspección visual y técnica de inmuebles antes de la entrega, con informe claro y evidencia documentada. Para compradores y constructoras en Cartagena de Indias.",
-  alternates: { canonical: "/inspeccion-inmuebles" },
-};
+  description: "Inspección visual y técnica de inmuebles antes de la entrega, con informe claro y evidencia documentada. Para compradores y constructoras en Cartagena de Indias.",
+  path: "/inspeccion-inmuebles",
+});
 
 export default function InspeccionInmueblesPage() {
   return (

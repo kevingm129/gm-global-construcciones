@@ -37,7 +37,7 @@ export function WhatsAppFloatingButton() {
           </button>
           <div className="flex items-center gap-3">
             <div
-              className="flex h-10 w-10 shrink-0 items-center justify-center text-sm font-bold text-white"
+              className="flex h-10 w-10 shrink-0 items-center justify-center text-sm font-bold text-[var(--dark)]"
               style={{ backgroundImage: "var(--gradient-brand)" }}
               aria-hidden
             >
@@ -52,7 +52,7 @@ export function WhatsAppFloatingButton() {
           </p>
           <button
             onClick={openChat}
-            className="mt-3 w-full bg-[image:var(--gradient-brand)] px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-white transition-opacity duration-[250ms] hover:opacity-90"
+            className="mt-3 w-full bg-[image:var(--gradient-brand)] px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-[var(--dark)] transition-opacity duration-[250ms] hover:opacity-90"
           >
             Iniciar chat
           </button>

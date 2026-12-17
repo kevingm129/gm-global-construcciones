@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { PageHero } from "@/components/ui/Hero";
 import { Button } from "@/components/ui/Button";
 import { company } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Empresa",
   description: "Quiénes somos: filosofía y forma de trabajo de GM Global Construcciones S.A.S. en Cartagena de Indias.",
-  alternates: { canonical: "/empresa" },
-};
+  path: "/empresa",
+});
 
 const checks = [
   "Obras de alta calidad bajo estándares rigurosos de la industria",
@@ -40,7 +41,7 @@ export default function EmpresaPage() {
                 <li key={item} className="flex items-start gap-2.5 text-sm">
                   <span
                     aria-hidden
-                    className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[10px] text-white"
+                    className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[10px] text-[var(--dark)]"
                     style={{ backgroundImage: "var(--gradient-brand)" }}
                   >
                     ✓
@@ -60,7 +61,7 @@ export default function EmpresaPage() {
               estéticamente atractivos.
             </p>
             <div className="mt-5 flex items-center gap-4 p-6" style={{ backgroundImage: "var(--gradient-brand)" }}>
-              <p className="text-xs font-semibold leading-[1.45] tracking-[0.3px] text-white">
+              <p className="text-xs font-semibold leading-[1.45] tracking-[0.3px] text-[var(--dark)]">
                 Cumplimiento total de normativas NSR-10 y estándares de seguridad estructural colombianos.
               </p>
             </div>

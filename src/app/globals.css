@@ -48,15 +48,15 @@
   --status-critico-border: #f5b7b1;
 
   --status-alta-bg: #fdf2e3;
-  --status-alta-fg: #c6720a;
+  --status-alta-fg: #a25d08;
   --status-alta-border: #f8d7a3;
 
   --status-pendiente-bg: #fcf6da;
-  --status-pendiente-fg: #9a7d0a;
+  --status-pendiente-fg: #846b09;
   --status-pendiente-border: #f0e1a0;
 
   --status-conforme-bg: #e4f7ed;
-  --status-conforme-fg: #1e8a54;
+  --status-conforme-fg: #1b7c4c;
   --status-conforme-border: #a9e6c4;
 
   --shadow-color: 26, 42, 42;

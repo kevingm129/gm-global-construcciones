@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { HomeHero } from "@/components/ui/Hero";
@@ -6,6 +7,17 @@ import { ServiceCard } from "@/components/ui/ServiceCard";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { TestimonialCard } from "@/components/ui/TestimonialCard";
 import { company, projects, services, testimonials } from "@/lib/data";
+import { baseOpenGraph } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    ...baseOpenGraph,
+    title: `Construcción y remodelación en Cartagena | ${company.shortName}`,
+    description: "Construcción, remodelación e inspección de inmuebles en Cartagena de Indias, Colombia.",
+    url: "/",
+  },
+};
 
 const needPaths = [
   {
@@ -131,7 +143,7 @@ export default function HomePage() {
               className="mt-5 flex items-center gap-4 p-6"
               style={{ backgroundImage: "var(--gradient-brand)" }}
             >
-              <p className="text-xs font-semibold leading-[1.45] tracking-[0.3px] text-white">
+              <p className="text-xs font-semibold leading-[1.45] tracking-[0.3px] text-[var(--dark)]">
                 Cumplimiento total de normativas NSR-10 y estándares de seguridad estructural colombianos. La
                 seguridad es una prioridad en cada obra que ejecutamos.
               </p>
