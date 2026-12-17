@@ -11,6 +11,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/selector", destination: "/selector.html" }];
   },
+  // Google aún conoce /index.html de una versión antigua del sitio: 301 a la portada.
+  async redirects() {
+    return [{ source: "/index.html", destination: "/", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
