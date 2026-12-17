@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { PageHero } from "@/components/ui/Hero";
@@ -6,11 +7,11 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ConstructorasForm } from "@/components/forms/ConstructorasForm";
 import { constructoras } from "@/lib/data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Constructoras",
   description: "Constructoras aliadas de GM Global Construcciones S.A.S. en Cartagena de Indias.",
-  alternates: { canonical: "/constructoras" },
-};
+  path: "/constructoras",
+});
 
 export default function ConstructorasPage() {
   return (

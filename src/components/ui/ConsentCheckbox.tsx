@@ -34,7 +34,7 @@ export function ConsentCheckbox({ error }: { error?: string }) {
         </span>
       </label>
       <p className="mt-1 pl-7 text-xs text-text-muted">
-        <Link href="/politica-de-datos" target="_blank" className="underline hover:text-brand-primary">
+        <Link href="/politica-de-datos" target="_blank" className="underline hover:text-teal-700">
           Leer la política de tratamiento de datos personales
         </Link>
       </p>

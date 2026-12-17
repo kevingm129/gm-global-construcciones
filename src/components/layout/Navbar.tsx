@@ -88,7 +88,7 @@ export function Navbar() {
         </ul>
         <Link
           href="/contacto"
-          className="inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[image:var(--gradient-brand)] px-5 py-2 text-xs font-bold uppercase tracking-wide text-white transition-opacity duration-[250ms] hover:opacity-90"
+          className="inline-flex items-center justify-center rounded-[var(--radius-sm)] bg-[image:var(--gradient-brand)] px-5 py-2 text-xs font-bold uppercase tracking-wide text-[var(--dark)] transition-opacity duration-[250ms] hover:opacity-90"
         >
           Hablar con GM Global
         </Link>

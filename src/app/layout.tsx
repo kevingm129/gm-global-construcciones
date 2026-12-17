@@ -5,8 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import ScrollReveal from "@/components/ScrollReveal";
 import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
-import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
-import { MetaPixel } from "@/components/analytics/MetaPixel";
+import { AnalyticsConsent } from "@/components/analytics/AnalyticsConsent";
 import { company } from "@/lib/data";
 import { businessSchema } from "@/lib/schema";
 
@@ -35,14 +34,10 @@ export const metadata: Metadata = {
     title: `${company.legalName} | ${company.tagline}`,
     description:
       "Construcción, remodelación e inspección de inmuebles en Cartagena de Indias, Colombia.",
-    url: "https://www.gmglobalconstrucciones.co",
     siteName: company.shortName,
     images: ["/images/og-image.jpg"],
     locale: "es_CO",
     type: "website",
-  },
-  alternates: {
-    canonical: "/",
   },
   ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION
     ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } }
@@ -60,8 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema()) }}
         />
-        {gaId && <GoogleAnalytics measurementId={gaId} />}
-        {metaPixelId && <MetaPixel pixelId={metaPixelId} />}
+        <AnalyticsConsent gaId={gaId} metaPixelId={metaPixelId} />
         <ScrollReveal />
         <Navbar />
         <main className="flex-1">{children}</main>

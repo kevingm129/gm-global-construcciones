@@ -22,22 +22,28 @@ export function ConstructorasForm() {
     setStatus("submitting");
     setErrorMsg(null);
 
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
     const payload = Object.fromEntries(formData.entries());
 
+    let serverMsg: string | null = null;
     try {
       const res = await fetch("/api/constructoras", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error("request-failed");
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        if (typeof data?.error === "string") serverMsg = data.error;
+        throw new Error("request-failed");
+      }
       trackEvent("submit_constructora");
       setStatus("success");
-      e.currentTarget.reset();
+      form.reset();
     } catch {
       setStatus("error");
-      setErrorMsg("No pudimos enviar su solicitud. Intente de nuevo o escríbanos directamente por correo.");
+      setErrorMsg(serverMsg ?? "No pudimos enviar su solicitud. Intente de nuevo o escríbanos directamente por correo.");
     }
   }
 
@@ -75,7 +81,7 @@ export function ConstructorasForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full rounded-[var(--radius-sm)] bg-[image:var(--gradient-brand)] px-6 py-3.5 text-[13px] font-bold uppercase tracking-wider text-white transition-opacity duration-[250ms] hover:opacity-90 disabled:opacity-60"
+        className="w-full rounded-[var(--radius-sm)] bg-[image:var(--gradient-brand)] px-6 py-3.5 text-[13px] font-bold uppercase tracking-wider text-[var(--dark)] transition-opacity duration-[250ms] hover:opacity-90 disabled:opacity-60"
       >
         {status === "submitting" ? "Enviando..." : "Hablar con GM Global"}
       </button>

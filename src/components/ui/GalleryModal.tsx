@@ -31,7 +31,7 @@ export function GalleryModal({ images, projectName }: { images: string[]; projec
     <div>
       <button
         onClick={() => setOpenIndex(0)}
-        className="inline-flex items-center gap-2 border border-brand-primary px-6 py-3 text-sm font-medium text-teal-700 transition-colors duration-[250ms] hover:bg-brand-primary hover:text-white"
+        className="inline-flex items-center gap-2 border border-brand-primary px-6 py-3 text-sm font-medium text-teal-700 transition-colors duration-[250ms] hover:bg-brand-primary hover:text-[var(--dark)]"
       >
         Ver galería de fotos ({images.length})
       </button>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { PageHero } from "@/components/ui/Hero";
@@ -7,12 +8,11 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { serviceCategories, services } from "@/lib/data";
 import { serviceSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Servicios",
-  description:
-    "Construcción, remodelación e inspección de inmuebles: 11 especialidades constructivas y una línea de inspección para compradores y constructoras.",
-  alternates: { canonical: "/servicios" },
-};
+  description: "Construcción, remodelación e inspección de inmuebles: 11 especialidades constructivas y una línea de inspección para compradores y constructoras.",
+  path: "/servicios",
+});
 
 export default function ServiciosPage() {
   return (
@@ -68,7 +68,7 @@ export default function ServiciosPage() {
             <Link
               key={cat.slug}
               href={`/servicios/${cat.slug}`}
-              className="border border-brand-primary px-5 py-2 text-sm font-medium text-teal-700 hover:bg-brand-primary hover:text-white"
+              className="border border-brand-primary px-5 py-2 text-sm font-medium text-teal-700 hover:bg-brand-primary hover:text-[var(--dark)]"
             >
               {cat.name}
             </Link>

@@ -1,3 +1,4 @@
+import { CookiePreferencesLink } from "@/components/analytics/AnalyticsConsent";
 import Image from "next/image";
 import Link from "next/link";
 import { TrackedLink } from "@/components/ui/TrackedLink";
@@ -68,6 +69,7 @@ export function Footer() {
         <Link href="/politica-de-datos" className="underline hover:text-brand-primary">
           Política de datos personales
         </Link>
+        <CookiePreferencesLink className="ml-2 underline hover:text-brand-primary" />
       </p>
     </footer>
   );

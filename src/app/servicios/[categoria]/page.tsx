@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { PageHero } from "@/components/ui/Hero";
@@ -15,11 +16,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { categoria } = await params;
   const category = serviceCategories.find((cat) => cat.slug === categoria);
   if (!category) return {};
-  return {
+  return pageMetadata({
     title: category.name,
     description: `Servicios de ${category.name.toLowerCase()} en Cartagena de Indias — GM Global Construcciones S.A.S.`,
-    alternates: { canonical: `/servicios/${category.slug}` },
-  };
+    path: `/servicios/${category.slug}`,
+  });
 }
 
 export default async function ServiceCategoryPage({ params }: Props) {

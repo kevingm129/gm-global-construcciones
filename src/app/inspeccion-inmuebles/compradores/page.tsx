@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { PageHero } from "@/components/ui/Hero";
 import { Button } from "@/components/ui/Button";
 import { InspectionDisclaimer } from "@/components/InspectionDisclaimer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Inspección para compradores",
   description: "Revise su inmueble antes de recibirlo, con criterio técnico y un informe claro. Inspección visual y técnica en Cartagena de Indias.",
-  alternates: { canonical: "/inspeccion-inmuebles/compradores" },
-};
+  path: "/inspeccion-inmuebles/compradores",
+});
 
 export default function CompradoresPage() {
   return (
@@ -44,7 +45,7 @@ export default function CompradoresPage() {
             <li key={item} className="flex items-start gap-3 border border-border-default bg-white p-4 text-sm">
               <span
                 aria-hidden
-                className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[10px] text-white"
+                className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[10px] text-[var(--dark)]"
                 style={{ backgroundImage: "var(--gradient-brand)" }}
               >
                 ✓

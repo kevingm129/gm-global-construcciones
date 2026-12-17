@@ -22,7 +22,8 @@ export function QuoteForm({ defaultServicio }: { defaultServicio?: string }) {
     setStatus("submitting");
     setErrorMsg(null);
 
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
 
     const archivo = formData.get("archivo");
     if (archivo instanceof File && archivo.size > 4 * 1024 * 1024) {
@@ -31,18 +32,23 @@ export function QuoteForm({ defaultServicio }: { defaultServicio?: string }) {
       return;
     }
 
+    let serverMsg: string | null = null;
     try {
       const res = await fetch("/api/cotizacion", {
         method: "POST",
         body: formData,
       });
-      if (!res.ok) throw new Error("request-failed");
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        if (typeof data?.error === "string") serverMsg = data.error;
+        throw new Error("request-failed");
+      }
       trackEvent("submit_cotizacion");
       setStatus("success");
-      e.currentTarget.reset();
+      form.reset();
     } catch {
       setStatus("error");
-      setErrorMsg("No pudimos enviar su solicitud. Intente de nuevo o escríbanos directamente por correo.");
+      setErrorMsg(serverMsg ?? "No pudimos enviar su solicitud. Intente de nuevo o escríbanos directamente por correo.");
     }
   }
 
@@ -89,7 +95,7 @@ export function QuoteForm({ defaultServicio }: { defaultServicio?: string }) {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="w-full rounded-[var(--radius-sm)] bg-[image:var(--gradient-brand)] px-6 py-3.5 text-[13px] font-bold uppercase tracking-wider text-white transition-opacity duration-[250ms] hover:opacity-90 disabled:opacity-60"
+        className="w-full rounded-[var(--radius-sm)] bg-[image:var(--gradient-brand)] px-6 py-3.5 text-[13px] font-bold uppercase tracking-wider text-[var(--dark)] transition-opacity duration-[250ms] hover:opacity-90 disabled:opacity-60"
       >
         {status === "submitting" ? "Enviando..." : "Solicitar cotización"}
       </button>
