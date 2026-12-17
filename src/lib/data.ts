@@ -35,6 +35,51 @@ export const company = {
   ],
 } as const;
 
+/**
+ * Sucursales. Medellín y Cali están PLANIFICADAS: son una posibilidad, no
+ * existen todavía. Mientras `status` sea "planificada" no aparecen en el
+ * sitio, el sitemap ni los datos estructurados (no se afirma nada falso).
+ * Para activar una: completar address, phone y email reales y cambiar el
+ * status a "activa". Ver `activeBranches()` y `businessSchema()`.
+ */
+export type Branch = {
+  slug: string;
+  name: string;
+  city: string;
+  region: string;
+  status: "planificada" | "activa";
+  address: { street: string; postalCode?: string } | null;
+  phone: string | null;
+  email: string | null;
+};
+
+export const branches: Branch[] = [
+  {
+    slug: "medellin",
+    name: "Sucursal Medellín",
+    city: "Medellín",
+    region: "Antioquia",
+    status: "planificada",
+    address: null,
+    phone: null,
+    email: null,
+  },
+  {
+    slug: "cali",
+    name: "Sucursal Cali",
+    city: "Cali",
+    region: "Valle del Cauca",
+    status: "planificada",
+    address: null,
+    phone: null,
+    email: null,
+  },
+];
+
+export function activeBranches(): Branch[] {
+  return branches.filter((b) => b.status === "activa");
+}
+
 export type Service = {
   slug: string;
   name: string;
