@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Lightbox de galería de fotos reales de proyecto (banco de
@@ -9,11 +9,35 @@ import { useEffect, useState } from "react";
  */
 export function GalleryModal({ images, projectName }: { images: string[]; projectName: string }) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+  const isOpen = openIndex !== null;
+
+  useEffect(() => {
+    if (isOpen) closeRef.current?.focus();
+    else if (wasOpen.current) triggerRef.current?.focus();
+    wasOpen.current = isOpen;
+  }, [isOpen]);
 
   useEffect(() => {
     if (openIndex === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpenIndex(null);
+      if (e.key === "Tab" && dialogRef.current) {
+        const items = Array.from(dialogRef.current.querySelectorAll<HTMLElement>("button"));
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
       if (e.key === "ArrowRight") setOpenIndex((i) => (i === null ? i : (i + 1) % images.length));
       if (e.key === "ArrowLeft") setOpenIndex((i) => (i === null ? i : (i - 1 + images.length) % images.length));
     };
@@ -30,6 +54,7 @@ export function GalleryModal({ images, projectName }: { images: string[]; projec
   return (
     <div>
       <button
+        ref={triggerRef}
         onClick={() => setOpenIndex(0)}
         className="inline-flex items-center gap-2 border border-brand-primary px-6 py-3 text-sm font-medium text-teal-700 transition-colors duration-[250ms] hover:bg-brand-primary hover:text-[var(--dark)]"
       >
@@ -38,6 +63,7 @@ export function GalleryModal({ images, projectName }: { images: string[]; projec
 
       {openIndex !== null && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={`Galería de ${projectName}`}
@@ -46,6 +72,7 @@ export function GalleryModal({ images, projectName }: { images: string[]; projec
         >
           <button
             onClick={() => setOpenIndex(null)}
+            ref={closeRef}
             aria-label="Cerrar galería"
             className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center border border-white/20 bg-white/10 text-2xl leading-none text-white transition-colors duration-[250ms] hover:bg-white/20"
           >

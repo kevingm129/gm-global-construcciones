@@ -176,7 +176,7 @@ export default function HomePage() {
 
       {/* Testimonios */}
       <section className="px-6 py-16 md:px-10 md:py-24" id="testimonios">
-        <SectionHeader eyebrow="Lo que dicen nuestros clientes" title="Satisfacción garantizada" />
+        <SectionHeader eyebrow="Lo que dicen nuestros clientes" title="Opiniones de nuestros clientes" />
         <div className="mx-auto mt-10 grid max-w-5xl gap-6 md:grid-cols-3">
           {testimonials.map((testimonial) => (
             <TestimonialCard key={testimonial.author} testimonial={testimonial} />

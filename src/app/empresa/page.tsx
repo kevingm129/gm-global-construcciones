@@ -84,7 +84,7 @@ export default function EmpresaPage() {
             </p>
           </div>
           <div className="border border-border-default bg-white p-6 text-center">
-            <span className="font-heading text-base text-teal-700">Certificaciones</span>
+            <span className="font-heading text-base text-teal-700">Cumplimiento normativo</span>
             <ul className="mt-2 space-y-1 text-xs text-text-muted">
               {company.certifications.map((cert) => (
                 <li key={cert}>{cert}</li>

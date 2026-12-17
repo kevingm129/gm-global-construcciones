@@ -257,3 +257,14 @@ h3 {
 .group:hover .card-corner-accent {
   opacity: 1;
 }
+
+/* Foco visible para navegación con teclado (WCAG 2.4.7). Sobre fondos oscuros se usa el teal claro. */
+:focus-visible {
+  outline: 3px solid var(--teal-700);
+  outline-offset: 2px;
+}
+header :focus-visible,
+footer :focus-visible,
+.bg-surface-dark :focus-visible {
+  outline-color: var(--teal-light);
+}
