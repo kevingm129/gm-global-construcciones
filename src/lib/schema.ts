@@ -5,7 +5,7 @@
  * detalle de qué tipos de Schema.org se implementan y por qué se omite
  * FAQPage por ahora.
  */
-import { company, type Service } from "@/lib/data";
+import { activeBranches, company, type Service } from "@/lib/data";
 
 const SITE_URL = "https://www.gmglobalconstrucciones.co";
 
@@ -37,9 +37,31 @@ export function businessSchema() {
       postalCode: company.address.postalCode,
       addressCountry: company.address.country,
     },
-    areaServed: ["Cartagena de Indias", "Bolívar"],
+    areaServed: ["Cartagena de Indias", "Bolívar", ...activeBranches().map((b) => b.city)],
     url: SITE_URL,
     sameAs: Object.values(company.social),
+    // Solo sucursales con status "activa" y dirección real (ver data.ts).
+    ...(activeBranches().some((b) => b.address)
+      ? {
+          department: activeBranches()
+            .filter((b) => b.address)
+            .map((b) => ({
+              "@type": ["LocalBusiness", "GeneralContractor"],
+              name: `${company.shortName} — ${b.city}`,
+              parentOrganization: { "@id": `${SITE_URL}/#organization` },
+              ...(b.phone ? { telephone: b.phone } : {}),
+              ...(b.email ? { email: b.email } : {}),
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: b.address!.street,
+                addressLocality: b.city,
+                addressRegion: b.region,
+                ...(b.address!.postalCode ? { postalCode: b.address!.postalCode } : {}),
+                addressCountry: company.address.country,
+              },
+            })),
+        }
+      : {}),
   };
 }
 
