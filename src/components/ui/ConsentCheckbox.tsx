@@ -9,6 +9,11 @@ import { company } from "@/lib/data";
 export function ConsentCheckbox({ error }: { error?: string }) {
   return (
     <div>
+      {/* Honeypot antispam: invisible para personas; los bots lo llenan. */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", height: 0, overflow: "hidden" }}>
+        <label htmlFor="website_url">No llenar este campo</label>
+        <input type="text" id="website_url" name="website_url" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
       <label className="flex items-start gap-3 text-sm text-text-body">
         <input
           type="checkbox"

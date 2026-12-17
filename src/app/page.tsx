@@ -58,9 +58,9 @@ export default function HomePage() {
           </Button>
         }
         stats={[
-          { value: "11", label: "Especialidades" },
-          { value: "5", label: "Proyectos entregados" },
-          { value: String(company.address.city), label: "Cartagena de Indias" },
+          { value: String(services.length), label: "Especialidades" },
+          { value: String(projects.filter((p) => p.status === "Entregado").length), label: "Proyectos entregados" },
+          { value: String(new Date(company.founded).getFullYear()), label: "Operando desde" },
         ]}
       />
 

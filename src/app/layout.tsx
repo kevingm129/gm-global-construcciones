@@ -26,7 +26,7 @@ const barlow = Barlow({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.gmglobalconstrucciones.co"),
   title: {
-    default: `${company.legalName} | ${company.tagline} | Cartagena`,
+    default: `Construcción y remodelación en Cartagena | ${company.shortName}`,
     template: `%s | ${company.shortName}`,
   },
   description:

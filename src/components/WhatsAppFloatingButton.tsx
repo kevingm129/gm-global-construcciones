@@ -45,10 +45,6 @@ export function WhatsAppFloatingButton() {
             </div>
             <div>
               <p className="text-sm font-semibold text-text-heading">{company.shortName}</p>
-              <p className="flex items-center gap-1.5 text-xs text-text-muted">
-                <span className="h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden />
-                En línea
-              </p>
             </div>
           </div>
           <p className="mt-3 text-sm text-text-body">
