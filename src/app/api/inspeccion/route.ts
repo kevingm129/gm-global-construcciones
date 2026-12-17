@@ -1,10 +1,19 @@
 import { NextResponse } from "next/server";
-import { escapeHtml, sendNotificationEmail } from "@/lib/email";
+import { consentNotice, escapeHtml, sendNotificationEmail } from "@/lib/email";
+import { HONEYPOT_FIELD, getClientIp, isRateLimited } from "@/lib/antispam";
 
 export async function POST(request: Request) {
+  if (isRateLimited(getClientIp(request))) {
+    return NextResponse.json({ error: "Demasiadas solicitudes. Intente de nuevo en unos minutos." }, { status: 429 });
+  }
+
   const body = await request.json().catch(() => null);
   if (!body) {
     return NextResponse.json({ error: "Cuerpo de solicitud inválido." }, { status: 400 });
+  }
+
+  if (body[HONEYPOT_FIELD]) {
+    return NextResponse.json({ ok: true }); // bot: respuesta de éxito falsa, sin enviar nada
   }
 
   const nombre = String(body.nombre ?? "").trim();
@@ -40,6 +49,7 @@ export async function POST(request: Request) {
         <p><em>${escapeHtml(
           "Este es un servicio de inspección visual y técnica según el alcance contratado. No constituye peritaje, certificación ni dictamen estructural."
         )}</em></p>
+        ${consentNotice()}
       `,
     });
   } catch (error) {

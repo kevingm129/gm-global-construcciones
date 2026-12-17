@@ -24,6 +24,13 @@ export function QuoteForm({ defaultServicio }: { defaultServicio?: string }) {
 
     const formData = new FormData(e.currentTarget);
 
+    const archivo = formData.get("archivo");
+    if (archivo instanceof File && archivo.size > 4 * 1024 * 1024) {
+      setStatus("error");
+      setErrorMsg("El archivo supera los 4 MB. Comprímalo o envíenoslo por WhatsApp o correo.");
+      return;
+    }
+
     try {
       const res = await fetch("/api/cotizacion", {
         method: "POST",

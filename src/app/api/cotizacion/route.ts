@@ -1,10 +1,19 @@
 import { NextResponse } from "next/server";
-import { escapeHtml, sendNotificationEmail } from "@/lib/email";
+import { consentNotice, escapeHtml, sendNotificationEmail } from "@/lib/email";
+import { HONEYPOT_FIELD, getClientIp, isRateLimited, validateAttachment, safeFilename } from "@/lib/antispam";
 
 export async function POST(request: Request) {
+  if (isRateLimited(getClientIp(request))) {
+    return NextResponse.json({ error: "Demasiadas solicitudes. Intente de nuevo en unos minutos." }, { status: 429 });
+  }
+
   const formData = await request.formData().catch(() => null);
   if (!formData) {
     return NextResponse.json({ error: "Cuerpo de solicitud inválido." }, { status: 400 });
+  }
+
+  if (formData.get(HONEYPOT_FIELD)) {
+    return NextResponse.json({ ok: true }); // bot: respuesta de éxito falsa, sin enviar nada
   }
 
   const nombre = String(formData.get("nombre") ?? "").trim();
@@ -27,8 +36,12 @@ export async function POST(request: Request) {
 
   const attachments = [];
   if (archivo instanceof File && archivo.size > 0) {
+    const fileError = validateAttachment(archivo);
+    if (fileError) {
+      return NextResponse.json({ error: fileError }, { status: 400 });
+    }
     const buffer = Buffer.from(await archivo.arrayBuffer());
-    attachments.push({ filename: archivo.name, content: buffer.toString("base64") });
+    attachments.push({ filename: safeFilename(archivo.name), content: buffer.toString("base64") });
   }
 
   try {
@@ -43,6 +56,7 @@ export async function POST(request: Request) {
         <p><strong>Teléfono:</strong> ${escapeHtml(telefono || "No indicado")}</p>
         <p><strong>Tipo de servicio:</strong> ${escapeHtml(servicio || "No indicado")}</p>
         <p><strong>Mensaje:</strong><br>${escapeHtml(mensaje).replace(/\n/g, "<br>")}</p>
+        ${consentNotice()}
       `,
     });
   } catch (error) {
