@@ -18,10 +18,12 @@ export function pageMetadata({
   title,
   description,
   path,
+  image,
 }: {
   title: string;
   description: string;
   path: string;
+  image?: string;
 }): Metadata {
   return {
     title,
@@ -32,6 +34,7 @@ export function pageMetadata({
       title: `${title} | ${company.shortName}`,
       description,
       url: path,
+      ...(image ? { images: [image] } : {}),
     },
   };
 }

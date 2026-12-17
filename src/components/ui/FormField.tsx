@@ -1,7 +1,7 @@
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 
 const fieldBase =
-  "w-full rounded-[var(--radius-sm)] border border-border-default bg-white px-4 py-3 text-sm text-text-body placeholder:text-text-muted focus:outline-none focus:border-brand-primary transition-colors duration-[250ms] disabled:bg-neutral-100 disabled:text-text-muted";
+  "w-full rounded-[var(--radius-sm)] border border-border-default bg-white px-4 py-3 text-sm text-text-body placeholder:text-text-muted focus:border-teal-700 transition-colors duration-[250ms] disabled:bg-neutral-100 disabled:text-text-muted";
 
 type FieldChrome = {
   label: string;

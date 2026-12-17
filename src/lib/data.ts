@@ -46,7 +46,7 @@ export const services: Service[] = [
     slug: "estructura",
     name: "Estructura",
     description:
-      "Diseño y construcción de estructuras resistentes con concreto reforzado, acero estructural y mampostería. Cumplimiento NSR-10 para proyectos residenciales, comerciales e industriales.",
+      "Construcción de estructuras resistentes con concreto reforzado, acero estructural y mampostería. Cumplimiento NSR-10 para proyectos residenciales, comerciales e industriales.",
   },
   {
     slug: "plomeria",

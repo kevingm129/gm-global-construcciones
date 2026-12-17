@@ -73,7 +73,7 @@ export default function PoliticaDeDatosPage() {
               {company.address.region}, {company.address.country}
             </li>
             <li><strong>Correo para protección de datos:</strong> {email}</li>
-            <li><strong>Teléfono y WhatsApp:</strong> +57 318 666 8908</li>
+            <li><strong>Teléfono y WhatsApp:</strong> {company.phones[0]}</li>
             <li><strong>Sitio web:</strong> www.gmglobalconstrucciones.co</li>
           </ul>
         </Section>
